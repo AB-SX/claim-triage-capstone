@@ -1,0 +1,19 @@
+name: unit-tests
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pydantic pyyaml fastapi httpx pytest
+      - name: Rebuild data and corpus (check determinism)
+        run: |
+          cd scripts && python generate_dataset.py --out ../data && cd ..
+          PYTHONPATH=scripts python scripts/build_corpus.py
+          git diff --exit-code data corpus
+      - run: PYTHONPATH=src pytest -q
