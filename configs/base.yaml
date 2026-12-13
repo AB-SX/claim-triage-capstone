@@ -1,0 +1,11 @@
+base_model: Qwen/Qwen2.5-7B-Instruct    # alternatives: meta-llama/Llama-3.1-8B-Instruct, mistralai/Mistral-7B-Instruct-v0.3
+max_seq_len: 1024
+seed: 42
+train_file: data/train.jsonl
+val_file: data/val.jsonl
+load_in_4bit: true
+gradient_accumulation_steps: 8
+per_device_batch_size: 2
+warmup_ratio: 0.05
+lr_scheduler: cosine
+tracking: mlflow          # or wandb

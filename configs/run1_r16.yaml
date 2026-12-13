@@ -1,0 +1,7 @@
+run_name: run1_r16_lr2e-4_all
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+learning_rate: 2.0e-4
+epochs: 2

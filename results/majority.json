@@ -1,0 +1,19 @@
+{
+  "n": 200,
+  "schema_validity": 1.0,
+  "claim_type_acc": 0.24,
+  "claim_type_macro_f1": 0.0774,
+  "severity_acc": 0.435,
+  "severity_macro_f1": 0.1516,
+  "priority_acc": 0.45,
+  "priority_macro_f1": 0.1552,
+  "fraud_risk_acc": 0.59,
+  "fraud_risk_macro_f1": 0.2474,
+  "coverage_acc": 0.49,
+  "coverage_macro_f1": 0.2192,
+  "route_to_acc": 0.455,
+  "route_to_macro_f1": 0.1251,
+  "all_fields_exact_match": 0.02,
+  "required_docs_f1": 0.4276,
+  "rationale_rougeL": 0.0
+}

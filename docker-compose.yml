@@ -1,0 +1,14 @@
+services:
+  claimtriage:
+    build: .
+    ports: ["8080:8080"]
+    volumes: ["./outputs/claimtriage-7b-awq:/models/claimtriage-7b-awq:ro"]
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.17.0
+    command: mlflow server --host 0.0.0.0 --backend-store-uri sqlite:///mlruns/mlflow.db --default-artifact-root /mlruns
+    ports: ["5000:5000"]
+    volumes: ["./mlruns:/mlruns"]

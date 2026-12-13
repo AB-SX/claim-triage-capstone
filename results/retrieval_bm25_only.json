@@ -1,0 +1,10 @@
+{
+  "single_query_recall@1": 0.0624,
+  "multi_query_recall@1": 0.042,
+  "single_query_recall@4": 0.2449,
+  "multi_query_recall@4": 0.4728,
+  "single_query_recall@8": 0.4422,
+  "multi_query_recall@8": 0.9728,
+  "single_query_recall@10": 0.5,
+  "multi_query_recall@10": 0.9728
+}
